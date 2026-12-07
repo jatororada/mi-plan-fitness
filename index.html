@@ -3225,6 +3225,8 @@ const RUTINAS=[
         id:'diaB', emoji:'🦵', titulo:'Lunes · B — Piernas', subtitulo:'Énfasis en glúteos · 1:00–2:45 PM',
         rango:'40–50 min', tipo:'Alta',
         nota:'Tu día clave. Descansa 90–120 seg en leg press y hip thrust en lugar de un minuto: rendirás más y podrás progresar en peso.',
+        antes:'Entrenas a la 1 PM, así que tu ALMUERZO (11 AM–12 PM) es la comida pre-entreno. Que lleve buen carbohidrato (arroz, papa) para rendir en piernas. Termínalo 1–1.5 h antes de entrenar.',
+        despues:'La MERIENDA 2 (4:30 PM) es tu comida post-entreno: proteína + carbohidrato (yogur griego con fruta y avena, o pan con huevo) para recuperar el glúteo. No la saltes.',
         tareas:[
           {id:'b00',nombre:'Cardio — Caminadora',desc:'10 min · calentamiento con inclinación ligera',sets:'10 min',tiempo:'10 min',nivel:'Fácil',
            guia:['Ritmo activo con postura erguida, sin colgarte de las barras.','Inclinación de 2–4% activa el glúteo desde el inicio.','No lo saltes en día de piernas: es cuando más importa calentar rodillas y cadera.']},
@@ -3244,6 +3246,8 @@ const RUTINAS=[
         id:'diaA', emoji:'💪', titulo:'Martes · A — Empuje', subtitulo:'Pecho, hombro, tríceps y abdomen · 12:30–2:15 PM',
         rango:'50–60 min', tipo:'Moderada',
         nota:'Si eliminas el tríceps duplicado, este día baja a 50–60 min. Usa cargas ligeras las primeras semanas y deja 3–4 repeticiones en reserva.',
+        antes:'Entrenas a las 12:30 PM. Tu MERIENDA 1 (11 AM) es el pre-entreno: algo ligero y con carbohidrato (fruta con yogur, o pan con queso). Evita comida pesada justo antes.',
+        despues:'El ALMUERZO (2:15–3:15 PM) cae justo después de entrenar: es tu comida de recuperación principal. Buena proteína (pollo, pescado) + carbohidrato. Ideal para aprovechar la ventana post-entreno.',
         tareas:[
           {id:'a00',nombre:'Cardio — Caminadora',desc:'10 min · calentamiento general',sets:'10 min',tiempo:'10 min',nivel:'Fácil',
            guia:['Ritmo cómodo pero activo: deberías poder hablar con esfuerzo ligero.','Postura erguida, sin apoyarte en las barras laterales.','Diez minutos bastan como calentamiento.']},
@@ -3284,6 +3288,8 @@ const RUTINAS=[
         id:'diaD', emoji:'🔥', titulo:'Jueves · D — Piernas', subtitulo:'Énfasis en cuádriceps · 9:00–10:45 AM',
         rango:'40–50 min', tipo:'Muy alta',
         nota:'El día más exigente. La sentadilla en Smith abre la sesión: coloca siempre los topes de seguridad justo por debajo de tu punto más bajo antes de la primera serie.',
+        antes:'Entrenas temprano (9 AM). DESAYUNA a las 8 AM algo ligero y digerible con carbohidrato (avena con banano, o yogur con fruta), NO pesado — tienes poco tiempo para digerir antes de piernas.',
+        despues:'La MERIENDA 1 (11 AM), apenas termines, es clave: proteína + carbohidrato para recuperar del día más exigente. Luego el almuerzo completa la recarga.',
         tareas:[
           {id:'d00',nombre:'Cardio — Caminadora',desc:'10 min · prepara rodillas y cadera',sets:'10 min',tiempo:'10 min',nivel:'Fácil',
            guia:['Especialmente importante antes del trabajo con barra.','Inclinación ligera para activar el glúteo.','Nunca saltes esto antes de una sentadilla.']},
@@ -3303,6 +3309,8 @@ const RUTINAS=[
         id:'diaC', emoji:'🏋️', titulo:'Viernes · C — Tracción', subtitulo:'Espalda, dorsal, bíceps y abdomen · 3:00–4:45 PM',
         rango:'55–70 min', tipo:'Moderada',
         nota:'Los ejercicios de tracción son los que más mejoran la postura. Prioriza sentir la espalda trabajar antes que el peso: baja los hombros y junta los omóplatos antes de doblar los codos.',
+        antes:'Entrenas a las 3 PM. Tu ALMUERZO (1 PM, el que llevas) es el pre-entreno: termínalo 1.5–2 h antes. Carbohidrato + proteína para tener energía en la tracción.',
+        despues:'La MERIENDA 2 (4:30 PM), al salir, es el post-entreno: proteína rápida (yogur griego, batido) + algo de carbohidrato. La cena (7:30 PM) completa la recuperación.',
         tareas:[
           {id:'c00',nombre:'Cardio — Caminadora',desc:'10 min · calentamiento general',sets:'10 min',tiempo:'10 min',nivel:'Fácil',
            guia:['Ritmo activo con postura erguida.','Diez minutos son suficientes.']},
@@ -3406,6 +3414,21 @@ function buildEjercicio(){
         notaEl.style.cssText='padding:16px 22px;background:var(--al);color:var(--am);font-size:12.5px;line-height:1.7;border-top:1px solid var(--br);';
         notaEl.textContent=bloque.nota;
         body.appendChild(notaEl);
+      }
+
+      // Nutrición: qué comer antes y después del entrenamiento
+      if(bloque.antes || bloque.despues){
+        const nutriEl=document.createElement('div');
+        nutriEl.style.cssText='padding:16px 22px;border-top:1px solid var(--br);background:var(--vl);';
+        let html='<div style="font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.16em;color:var(--vd);margin-bottom:10px;">Nutrición del entrenamiento</div>';
+        if(bloque.antes){
+          html+='<div style="display:flex;gap:10px;margin-bottom:10px;font-size:12.5px;line-height:1.65;color:var(--vd);"><span style="flex-shrink:0;font-weight:600;min-width:52px;">Antes</span><span>'+bloque.antes+'</span></div>';
+        }
+        if(bloque.despues){
+          html+='<div style="display:flex;gap:10px;font-size:12.5px;line-height:1.65;color:var(--vd);"><span style="flex-shrink:0;font-weight:600;min-width:52px;">Después</span><span>'+bloque.despues+'</span></div>';
+        }
+        nutriEl.innerHTML=html;
+        body.appendChild(nutriEl);
       }
 
       // Encabezados
